@@ -9,202 +9,290 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Protein">
-<meta name="theme-color" content="#EDEAE2">
+<meta name="theme-color" content="#E1E5E3">
 
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%232B5875'/%3E%3Ctext x='90' y='122' font-family='Georgia,serif' font-size='96' fill='%23EDEAE2' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href='data:application/manifest+json,{"name":"Protein","short_name":"Protein","start_url":"./","display":"standalone","background_color":"%23EDEAE2","theme_color":"%23EDEAE2"}'>
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEsUlEQVR4AeydQY4TQRAEjT8GXJGQ+A18gd8gIXEFXgZz8ml6pWp1d2ZVxWoOyOOerIqM9QnM88EPBAYEkGMAhpcfD+TAgiEB5Bii4QZy4MCQAHIM0XADOXBgSAA5hmjGN7rcQY4uTU/siRwT0LocQY4uTU/siRwT0LocQY4uTU/siRwT0LocQY4uTU/suVSOiXyOGBNADuNy1KMhh7oB43zkMC5HPRpyqBswzkcO43LUoyGHugHjfORQl2OcjxzG5ahHQw51A8b5yGFcjno05FA3YJyPHMblqEdDDnUDxvnIYVyOejRfOdRkyOcfUuPAmACfHGM27e8gR3sFxgCQY8ym/R3kaK/AGAByjNm0v4McpRRYuwxyrOVZ6mnIUarOtcsgx1qepZ6GHKXqXLsMcqzlWeppyFGqzrXLIMdanqWe1kSOUp0dWwY5jqHOF4Qc+To7NjFyHEOdLwg58nV2bOLnP36kBN7//jp9ffryeevFJ8ex38N8QciRr7NTE/O3z4+RThjEJ0fC0k6NjBynSCfMQY6EpZ0aGTlOkU6YgxwJSzs1MnKcIp0wBznipbU5gRxtqo4vihxxZm1OIEebquOLIkecWZsTyNGm6viiyBFn1uYEcrSpOr7oSjni6ZywJoAc1vVoh0MOLX/rdOSwrkc7HHJo+VunI4d1PdrhkEPL3zodOcT1OMcjh3M74tmQQ1yAczxyOLcjng05xAU4xyOHczvi2ZBDXIBzPHI4tyOezVYOMRfiLwLIcUHguieAHPdcePUi8HzHz2YCH/58e+O6Opi+fv34ufXik2O6mvoHkaN+x9MbIsc0uvoHkaNSx4t3QY7FQCs9Djkqtbl4F+RYDLTS41p/9/nWLw5/PXyfLq+ITX/gk2Nfd+mfjBzpK9y3AHLsY5v+yT3kSF+TZgHk0HBPkYocKWrSDIkcGu4pUpEjRU2aIZFDwz1FKnKkqEkzJHJouCdIffAfAKZoSTQknxwi8BlikSNDS6IZkUMEPkMscmRoSTQjcojAZ4hFjgwtiWZEjjD4PgeQo0/X4U2RI4yszwHk6NN1eFPkCCPrcwA5+nQd3hQ5wsj6HECOPl2HN10oRzibA+YEkMO8IOV4yKGkb56NHOYFKcdDDiV982zkMC9IOR5yKOmbZyOHtiDrdOSwrkc7XOvvPt/6xeGvh//9+H3T9YrY9Ac+ObS/nNbpyGFdj3Y45NDyt05HDut6tMMhh5a/dbqrHNbQugyHHF2antgTOSagdTmCHF2antgTOSagdTmCHF2antgTOSagdTmCHIWaXr0KcqwmWuh5yFGozNWrIMdqooWehxyFyly9CnKsJlroechRqMzVqyDHaqKFntdCjkJ9HV0FOY7izhWGHLn6OjotchzFnSsMOXL1dXRa5DiKO1cYcuTq6+i0yHEUd6Kwa1TkuCBw3RNAjnsuvHoRQI4LAtc9AeS458KrFwHkuCBw3RNAjnsuvHoRQI4LAtc9AeS45zJ+tdEd5GhUdnRV5IgSa/R+5GhUdnRV5IgSa/R+5GhUdnRV5IgSa/R+5GhUdnTVdXJEk3m/PQHksK9INyBy6NjbJyOHfUW6AZFDx94+GTnsK9IN+B8AAP//v4DdcQAAAAZJREFUAwCf/v2WVGVtxwAAAABJRU5ErkJggg==">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Protein","short_name":"Protein","start_url":"./","display":"standalone","background_color":"%23E1E5E3","theme_color":"%23E1E5E3"}'>
 
 <style>
+  /* Hvidt = her kan du skrive. Sort = her er du / gør det. Grøn = i mål, orange = over. */
+  :root {
+    color-scheme: light;
+    --bg: #E1E5E3; --panel: #CED4D1; --line: #B4BCB8; --ink: #000; --soft: #444B48;
+    --ok: #0B7A3E; --over: #C24400; --zone-c: #8CC7A3;
+    --gut: 16px;
+    --figures: "DIN Alternate", Bahnschrift, "Roboto Condensed", sans-serif-condensed, system-ui, sans-serif;
+  }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0; padding: 0; background: #EDEAE2; color: #201F1B;
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-    -webkit-text-size-adjust: 100%;
+    font-size: 16px; line-height: 1.35; -webkit-text-size-adjust: 100%;
   }
   body {
-    padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 40px);
+    padding: env(safe-area-inset-top) var(--gut) calc(env(safe-area-inset-bottom) + 32px);
     max-width: 480px; margin: 0 auto;
   }
-  .num { font-family: Georgia, "Iowan Old Style", serif; font-weight: 500; }
-  .card { background: #F7F5F0; border-radius: 12px; padding: 20px; margin-bottom: 12px; }
-  .muted { color: #4C5A63; }
-  input, button { font-family: inherit; font-size: 16px; }
-  input[type=text], input[type=number], input[type=password] {
-    border: 1px solid #C9C3B6; border-radius: 8px; padding: 12px 14px;
-    background: #F7F5F0; color: #201F1B; width: 100%;
-  }
-  input:focus { outline: 2px solid #2B5875; outline-offset: 1px; }
-  .btn { background: #2B5875; color: #F7F5F0; border: none; border-radius: 8px;
-         padding: 13px 18px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-  .btn:disabled { opacity: .5; }
-  .btn-ghost { background: transparent; color: #4C5A63; border: 1px solid #C9C3B6;
-               border-radius: 8px; padding: 11px 14px; font-size: 14px; cursor: pointer; }
-  .row { display: flex; gap: 8px; }
-  .bar { height: 6px; background: #E3DFD3; border-radius: 3px; overflow: hidden; }
-  .bar > i { display: block; height: 100%; border-radius: 3px; }
-  h1 { font-size: 28px; margin: 2px 0 0; font-weight: 400; font-family: Georgia, serif; }
-  label { font-size: 12px; color: #4C5A63; display: block; margin-bottom: 3px; }
-
-  .meal { border-bottom: 1px solid #E3DFD3; padding: 11px 0; }
-  .meal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .meal-title { background: none; border: none; padding: 0; text-align: left;
-                font-size: 15px; color: #201F1B; cursor: pointer; flex: 1; font-family: inherit; }
-  .meal-sub { font-size: 12px; color: #4C5A63; margin-top: 2px; }
-  .meal-nums { font-size: 14px; color: #4C5A63; white-space: nowrap; }
-  .del { background: none; border: none; color: #9C7A4A; font-size: 14px; cursor: pointer; }
-  .ing { display: flex; align-items: center; gap: 8px; padding: 7px 0;
-         border-top: 1px solid #EDEAE2; font-size: 14px; }
-  .ing .nm { flex: 1; }
-  .ing.guess .nm { font-style: italic; }
-  .ing .dot { width: 6px; height: 6px; border-radius: 50%; background: #C9A227; flex: none; }
-  .ing .dot.off { background: transparent; }
-  .ing input { width: 72px; padding: 6px 8px; font-size: 14px; text-align: right; }
-  .ing .per { font-size: 12px; color: #4C5A63; white-space: nowrap; width: 92px; text-align: right; }
-  .err { color: #8A5A3A; font-size: 14px; margin-top: 8px; }
   .hide { display: none !important; }
-  #week { display: flex; align-items: flex-end; gap: 6px; }
-  #week .col { flex: 1; text-align: center; }
-  #week .col { cursor: pointer; }
-  #days { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 20px; position: relative;
+  .num { font-family: var(--figures); font-weight: 700; font-variant-numeric: tabular-nums; }
+  h1, h2, p { margin: 0; }
+
+  /* felter og knapper */
+  input, button { font: inherit; color: inherit; margin: 0; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; border-radius: 0; touch-action: manipulation; }
+  input {
+    background: #FFF; border: 1px solid #737C78; border-radius: 4px;
+    height: 48px; padding: 0 12px; width: 100%; min-width: 0; appearance: none; -webkit-appearance: none;
+  }
+  input[type=number] { -moz-appearance: textfield; appearance: textfield; font-variant-numeric: tabular-nums; }
+  input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input::placeholder { color: #5F6763; opacity: 1; }
+  input:focus { outline: 2px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .btn, .btn-ghost { height: 48px; padding: 0 16px; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+  .btn { background: var(--ink); color: #FFF; }
+  .btn:active { background: #333; }
+  .btn:disabled { background: var(--soft); }
+  .btn-ghost { border: 1px solid #59625E; font-weight: 500; }
+  .btn-ghost:active { background: var(--line); }
+  .row { display: flex; gap: 8px; }
+  .row > .grow { flex: 1; min-width: 0; }
+  label { font-size: 14px; display: block; margin-bottom: 4px; }
+  .panel { background: var(--panel); margin: 0 calc(var(--gut) * -1); padding: 16px var(--gut); }
+
+  /* top: dagen er overskriften */
+  .top { display: flex; align-items: center; padding: 8px 0 6px; }
+  .top h1 { flex: 1; min-width: 0; line-height: 1.15; font-weight: 400; }
+  .wday { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  .wday::first-letter { text-transform: uppercase; }
+  .date { display: block; font-size: 15px; color: var(--soft); white-space: nowrap; }
+  .top button { height: 44px; min-width: 44px; display: grid; place-items: center; border-radius: 4px; flex: none; }
+  .top button:active { background: var(--panel); }
+  .top button:disabled { opacity: .3; }
+  .top svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.25; }
+  #menuBtn { margin-right: -10px; }
+  #menuBtn[aria-expanded=true] { background: var(--ink); color: #FFF; }
+  #toToday { padding: 0 8px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* dagene */
+  #days { display: flex; overflow-x: auto; position: relative; margin: 0 calc(var(--gut) * -1);
           scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
   #days::-webkit-scrollbar { display: none; }
-  #days button { flex: 0 0 calc((100% - 36px) / 7); min-width: 0; background: #F7F5F0; border: none;
-                 border-radius: 10px; padding: 8px 0 9px; cursor: pointer; color: #201F1B; text-align: center; }
-  #days .wd { font-size: 11px; color: #4C5A63; }
-  #days .dn { font-size: 17px; margin: 2px 0 6px; }
-  #days .bar { height: 4px; margin: 0 9px; }
-  #days .on { background: #2B5875; color: #F7F5F0; }
-  #days .on .wd { color: #F7F5F0; }
-  #days .on .bar { background: #5C7F96; }
-  .btn-ghost:disabled { opacity: .35; }
-  #week .slot { height: 70px; display: flex; align-items: flex-end; justify-content: center; }
-  #week .b { width: 60%; background: #C9C3B6; border-radius: 3px 3px 0 0; min-height: 4px; }
-  #week .b.on { background: #2B5875; }
+  #days button { flex: 0 0 calc(100% / 7.5); min-width: 0; padding: 7px 4px 8px; text-align: center; touch-action: auto; }
+  #days button:focus-visible { outline-offset: -3px; }
+  #days .wd { font-size: 13px; line-height: 1.2; color: var(--soft); white-space: nowrap; }
+  #days .dn { font-size: 20px; line-height: 1.2; margin-bottom: 5px; }
+  #days .bar { height: 5px; background: var(--line); }
+  #days i { display: block; height: 100%; }
+  #days .on { background: var(--ink); color: #FFF; }
+  #days .on .wd { color: #FFF; }
+  #days .on .bar { background: #555; }
+  #days .on:focus-visible { outline-color: #FFF; outline-offset: -5px; }
+
+  .under { background: var(--ink); }
+  .ok { background: var(--ok); }
+  .over { background: var(--over); }
+  #days .on .under { background: #FFF; }
+  #days .on .ok { background: #3FBF77; }
+  #days .on .over { background: #FF8A47; }
+
+  /* måleren: protein over, kcal under, samme skala */
+  .total { padding: 16px 0 18px; }
+  .total .line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; white-space: nowrap; }
+  .total .goal { font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; }
+  #pTotal { font-size: 60px; line-height: 1; letter-spacing: -.01em; }
+  #kTotal { font-size: 30px; line-height: 1; }
+  .total .unit { font-size: 17px; font-weight: 600; margin-left: 4px; }
+  .meter { position: relative; background: var(--line); margin: 0 calc(var(--gut) * -1); overflow: hidden; }
+  .meter > * { position: absolute; top: 0; bottom: 0; left: 0; }
+  .meter > b { background: var(--zone-c); }
+  .meter > b:has(+ .over) { z-index: 1; } /* over: vis stadig hvor målet lå */
+  .meter.p { height: 22px; margin-top: 6px; }
+  .meter.k { height: 12px; margin-top: 2px; margin-bottom: 8px; }
+  .meter > i { transition: width .25s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .meter > i { transition: none; } }
+
+  /* log mad */
+  #foodInput { flex: 1; height: 52px; font-size: 17px; }
+  #addBtn { height: 52px; min-width: 84px; }
+  #fallback, #preview { margin-top: 12px; }
+  #fbLabel, #pvTitle { font-size: 18px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+  #fbLabel { margin-bottom: 12px; }
+  #pvNums { font-size: 18px; margin-bottom: 10px; }
+  #pvIng { font-size: 15px; margin-bottom: 8px; }
+  #pvAnt { font-size: 14px; color: var(--soft); margin-bottom: 14px; }
+  .err { font-size: 15px; font-weight: 600; margin-top: 10px; overflow-wrap: anywhere; color: #8F2F00; }
+
+  /* måltider */
+  #entries { margin-top: 14px; }
+  .meal { border-top: 1px solid var(--line); }
+  .meal:last-child { border-bottom: 1px solid var(--line); }
+  .meal-head { display: flex; align-items: center; }
+  .meal-title { flex: 1; min-width: 0; min-height: 56px; padding: 8px 8px 8px 0; text-align: left; line-height: 1.25; }
+  .meal-title .nm { display: block; font-weight: 600; overflow-wrap: anywhere; }
+  .meal-title:not(.has-ing) { cursor: default; }
+  .has-ing .nm::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 3px 8px;
+    border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .has-ing[aria-expanded=true] .nm::after { transform: rotate(225deg); margin-bottom: -1px; }
+  .meal-sub { display: block; font-size: 14px; color: var(--soft); margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .meal-nums { text-align: right; white-space: nowrap; line-height: 1.25; }
+  .meal-nums .p { display: block; font-size: 19px; line-height: 20px; }
+  .meal-nums .k { display: block; font-size: 14px; color: var(--soft); margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .del { height: 48px; padding: 0 0 0 16px; font-size: 14px; color: var(--soft); }
+  .ing { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+  .ing .nm { flex: 1; min-width: 0; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+  .ing .per { display: block; font-size: 13px; color: var(--soft); }
+  .ing input { width: 76px; height: 44px; text-align: right; }
+  .ing.guess input { border: 2px dashed #59625E; }
+  .ing .unit { width: 12px; }
+  .meal-note { font-size: 14px; color: var(--soft); padding: 6px 0 0; }
+  .meal-note:last-child { padding-bottom: 14px; }
+
+  /* uge */
+  h2 { font-size: 16px; font-weight: 700; }
+  .week { margin-top: 28px; }
+  #week { display: flex; position: relative; margin: 6px calc(var(--gut) * -1) 0; }
+  #week::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(28px + var(--lo)); height: var(--zone);
+                  background: var(--zone-c); }
+  #week .col { flex: 1; min-width: 0; position: relative; display: block; text-align: center; }
+  #week .col:focus-visible { outline-offset: -3px; }
+  #week .val { display: block; font-size: 16px; line-height: 22px; height: 24px; }
+  #week .slot { display: flex; align-items: flex-end; height: 72px; padding: 0 5px; }
+  #week .slot i { flex: 1; }
+  #week .lbl { display: block; height: 25px; margin: 3px 5px 0; line-height: 25px; font-size: 14px; }
+  #week .on .lbl { background: var(--ink); color: #FFF; }
+
+  .weight { display: flex; align-items: center; gap: 8px; margin-top: 28px; }
+  .weight h2 { flex: 1; }
+  .weight input { width: 92px; }
+
+  /* menu og opsætning */
+  .menu-group + .menu-group { margin-top: 18px; }
+  .menu-group .row { flex-wrap: wrap; margin-top: 10px; }
+  .menu-group p, #goalMsg { font-size: 14px; color: #3B423F; margin-top: 8px; }
+  #goalMsg:empty { display: none; }
+  #setup { padding-top: 48px; }
+  #setup h1 { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+  #setup p { margin: 10px 0 20px; }
+  #setup .row { margin-top: 10px; }
+
+  @media (max-width: 359px) {
+    #pTotal { font-size: 50px; }
+    .total .unit { font-size: 16px; margin-left: 2px; }
+    .total .goal { font-size: 14px; }
+    #foodInput { font-size: 16px; padding: 0 10px; }
+    #addBtn { min-width: 76px; padding: 0 12px; }
+    .weight h2 { font-size: 15px; }
+    .weight input { width: 80px; }
+  }
 </style>
 </head>
 <body>
 
-<section id="setup" class="hide" style="padding-top:40px">
+<section id="setup" class="hide">
   <h1>Protein</h1>
-  <p class="muted" style="font-size:15px;line-height:1.5">
-    Indsæt din Anthropic API-nøgle. Den gemmes kun på denne telefon og bruges til at
-    bryde måltider ned i ingredienser med mængder.
-  </p>
-  <input type="password" id="keyInput" placeholder="sk-ant-..." autocomplete="off">
-  <div class="row" style="margin-top:10px">
+  <p>Indsæt din Anthropic API-nøgle. Den gemmes kun på denne telefon og bruges til at
+    dele måltider op i ingredienser med mængder.</p>
+  <input type="password" id="keyInput" placeholder="sk-ant-..." autocomplete="off" aria-label="API-nøgle">
+  <div class="row">
     <button class="btn" id="saveKey">Gem nøgle</button>
     <button class="btn-ghost" id="skipKey">Spring over</button>
   </div>
-  <p class="muted" style="font-size:13px;margin-top:16px">
-    Uden nøgle taster du protein og kcal ind manuelt for hvert måltid.
-  </p>
+  <p>Uden nøgle taster du selv protein og kcal ind for hvert måltid.</p>
 </section>
 
 <section id="app" class="hide">
-  <div style="margin:20px 0">
-    <div class="muted" style="font-size:13px" id="dateLabel"></div>
-    <h1>Protein</h1>
+  <div class="top">
+    <h1 id="dateLabel"></h1>
+    <button id="toToday" class="hide">I dag</button>
+    <button id="prevDay" aria-label="Forrige dag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="nextDay" aria-label="Næste dag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 
-  <div class="row" style="margin-bottom:12px">
-    <button class="btn-ghost" id="prevDay" aria-label="Forrige dag" style="min-width:52px">←</button>
-    <button class="btn-ghost" id="nextDay" aria-label="Næste dag" style="min-width:52px">→</button>
-    <button class="btn-ghost hide" id="toToday">i dag</button>
-    <span style="flex:1"></span>
-    <button class="btn-ghost" id="menuBtn">···</button>
-  </div>
-
-  <div id="days"></div>
-
-  <div id="menu" class="card hide">
-    <div class="row" style="flex-wrap:wrap;gap:8px">
-      <button class="btn-ghost" id="exportJson">Eksportér JSON</button>
-      <button class="btn-ghost" id="copyJson">Kopiér JSON</button>
-      <button class="btn-ghost" id="exportCsv">CSV</button>
-      <button class="btn-ghost" id="changeKey">Skift nøgle</button>
-    </div>
-    <div class="muted" style="font-size:12px;margin-top:10px">
-      JSON indeholder rå input og modellens fulde svar — til gennemgang i en chat.
-    </div>
-    <div style="border-top:1px solid #E3DFD3;margin-top:14px;padding-top:14px">
-      <div class="muted" style="font-size:13px;margin-bottom:10px">Daglige mål</div>
-      <div class="row" style="margin-bottom:8px">
-        <div style="flex:1"><label>protein min (g)</label><input type="number" id="setPMin" inputmode="numeric"></div>
-        <div style="flex:1"><label>protein max (g)</label><input type="number" id="setPMax" inputmode="numeric"></div>
+  <div id="menu" class="panel hide">
+    <div class="menu-group">
+      <h2>Daglige mål</h2>
+      <div class="row">
+        <div class="grow"><label for="setPMin">Protein min (g)</label><input type="number" id="setPMin" inputmode="numeric"></div>
+        <div class="grow"><label for="setPMax">Protein max (g)</label><input type="number" id="setPMax" inputmode="numeric"></div>
       </div>
-      <div class="row" style="margin-bottom:10px">
-        <div style="flex:1"><label>kcal min</label><input type="number" id="setKMin" inputmode="numeric"></div>
-        <div style="flex:1"><label>kcal max</label><input type="number" id="setKMax" inputmode="numeric"></div>
+      <div class="row">
+        <div class="grow"><label for="setKMin">Kcal min</label><input type="number" id="setKMin" inputmode="numeric"></div>
+        <div class="grow"><label for="setKMax">Kcal max</label><input type="number" id="setKMax" inputmode="numeric"></div>
       </div>
       <div class="row">
         <button class="btn" id="saveGoals">Gem mål</button>
         <button class="btn-ghost" id="resetGoals">Nulstil</button>
       </div>
-      <div id="goalMsg" class="muted" style="font-size:12px;margin-top:8px"></div>
+      <div id="goalMsg" role="status"></div>
+    </div>
+    <div class="menu-group">
+      <h2>Data</h2>
+      <div class="row">
+        <button class="btn-ghost" id="exportJson">Eksportér JSON</button>
+        <button class="btn-ghost" id="copyJson">Kopiér JSON</button>
+        <button class="btn-ghost" id="exportCsv">CSV</button>
+        <button class="btn-ghost" id="changeKey">Skift nøgle</button>
+      </div>
+      <p>JSON har det, du skrev, og modellens fulde svar. Til gennemgang i en chat.</p>
     </div>
   </div>
 
-  <div class="card">
-    <div style="display:flex;align-items:baseline;justify-content:space-between">
-      <div><span class="num" id="pTotal" style="font-size:44px">0</span>
-        <span class="muted" style="font-size:15px;margin-left:6px">g protein</span></div>
-      <div class="muted" style="font-size:13px" id="pGoalLabel"></div>
+  <div id="days"></div>
+
+  <div class="total">
+    <div class="line">
+      <div><span class="num" id="pTotal">0</span><span class="unit">g protein</span></div>
+      <div class="goal" id="pGoalLabel"></div>
     </div>
-    <div class="bar" style="margin-top:12px"><i id="pBar" style="background:#2B5875;width:0%"></i></div>
+    <div class="meter p"><b></b><i id="pBar"></i></div>
+    <div class="meter k"><b></b><i id="kBar"></i></div>
+    <div class="line">
+      <div><span class="num" id="kTotal">0</span><span class="unit">kcal</span></div>
+      <div class="goal" id="kGoalLabel"></div>
+    </div>
   </div>
 
-  <div class="card" style="margin-bottom:20px">
-    <div style="display:flex;align-items:baseline;justify-content:space-between">
-      <div><span class="num" id="kTotal" style="font-size:28px">0</span>
-        <span class="muted" style="font-size:14px;margin-left:6px">kcal</span></div>
-      <div class="muted" style="font-size:12px" id="kGoalLabel"></div>
-    </div>
-    <div class="bar" style="height:4px;margin-top:10px"><i id="kBar" style="background:#9C7A4A;width:0%"></i></div>
+  <div class="row">
+    <input type="text" id="foodInput" placeholder="fx 200g ris, tun, 2 æg" enterkeyhint="done" aria-label="Hvad har du spist?">
+    <button class="btn" id="addBtn">Tilføj</button>
   </div>
-
-  <div style="margin-bottom:20px">
+  <div id="error" class="err hide" role="alert"></div>
+  <div id="fallback" class="panel hide">
+    <div id="fbLabel"></div>
+    <div class="row" style="margin-bottom:12px">
+      <div class="grow"><label for="fbP">Protein (g)</label><input type="number" id="fbP" inputmode="numeric"></div>
+      <div class="grow"><label for="fbK">Kcal</label><input type="number" id="fbK" inputmode="numeric"></div>
+    </div>
     <div class="row">
-      <input type="text" id="foodInput" placeholder="fx 200g ris, tun, 2 æg" enterkeyhint="done">
-      <button class="btn" id="addBtn">Tilføj</button>
+      <button class="btn" id="fbSave">Gem</button>
+      <button class="btn-ghost" id="fbRetry">Prøv igen</button>
+      <button class="btn-ghost" id="fbCancel">Annullér</button>
     </div>
-    <div id="fallback" class="card hide" style="margin-top:10px">
-      <div id="fbLabel" style="font-size:14px;margin-bottom:10px"></div>
-      <div class="row" style="margin-bottom:10px">
-        <div style="flex:1"><label>protein (g)</label><input type="number" id="fbP" inputmode="numeric"></div>
-        <div style="flex:1"><label>kcal</label><input type="number" id="fbK" inputmode="numeric"></div>
-      </div>
-      <div class="row">
-        <button class="btn" id="fbSave">Gem</button>
-        <button class="btn-ghost" id="fbRetry">Prøv igen</button>
-        <button class="btn-ghost" id="fbCancel">Annullér</button>
-      </div>
+  </div>
+  <div id="preview" class="panel hide">
+    <div id="pvTitle"></div>
+    <div id="pvNums"></div>
+    <div id="pvIng"></div>
+    <div id="pvAnt"></div>
+    <div class="row">
+      <button class="btn" id="pvOk">Tilføj</button>
+      <button class="btn-ghost" id="pvNo">Annullér</button>
     </div>
-    <div id="preview" class="card hide" style="margin-top:10px">
-      <div id="pvTitle" style="font-size:15px;margin-bottom:4px"></div>
-      <div id="pvNums" class="muted" style="font-size:14px;margin-bottom:8px"></div>
-      <div id="pvIng" class="muted" style="font-size:13px;line-height:1.5;margin-bottom:6px"></div>
-      <div id="pvAnt" class="muted" style="font-size:12px;line-height:1.4;margin-bottom:12px"></div>
-      <div class="row">
-        <button class="btn" id="pvOk">Tilføj</button>
-        <button class="btn-ghost" id="pvNo">Annullér</button>
-      </div>
-    </div>
-    <div id="error" class="err hide"></div>
   </div>
 
-  <div id="entries" style="margin-bottom:24px"></div>
+  <div id="entries"></div>
 
-  <div style="margin-bottom:24px">
-    <div class="muted" style="font-size:13px;margin-bottom:10px">Protein — 7 dage</div>
+  <div class="week">
+    <h2>Protein, 7 dage</h2>
     <div id="week"></div>
   </div>
 
-  <div style="border-top:1px solid #E3DFD3;padding-top:16px">
-    <div class="muted" style="font-size:13px;margin-bottom:8px" id="weightLabel">Vægt i dag</div>
-    <div class="row">
-      <input type="number" id="weightInput" placeholder="kg" inputmode="decimal" step="0.1">
-      <button class="btn-ghost" id="saveWeight">Log</button>
-    </div>
+  <div class="weight">
+    <h2 id="weightLabel">Vægt i dag</h2>
+    <input type="number" id="weightInput" placeholder="kg" inputmode="decimal" step="0.1" aria-label="Vægt i kg">
+    <button class="btn-ghost" id="saveWeight">Log</button>
   </div>
 </section>
 
@@ -402,8 +490,8 @@ let pending = null;
 function showPreview(text, r, t, dateKey) {
   pending = { text, r, dateKey };
   $("pvTitle").textContent = r.ret;
-  $("pvNums").textContent = t.protein + " g protein · " + t.kcal + " kcal";
-  $("pvIng").textContent = r.ingredienser.map(i => i.navn + " " + Math.round(i.gram) + " g").join(" · ");
+  $("pvNums").textContent = t.protein + " g protein, " + t.kcal + " kcal";
+  $("pvIng").textContent = r.ingredienser.map(i => i.navn + " " + Math.round(i.gram) + " g").join(", ");
   $("pvAnt").textContent = r.antagelser;
   $("preview").classList.remove("hide");
 }
@@ -457,6 +545,16 @@ function goTo(k) {
   selected = k > t ? t : k;
   render();
 }
+// farve efter målet: under, i mål, over
+const state = (v, min, max) => v < min ? "under" : v > max ? "over" : "ok";
+// måler: aksen går lidt forbi max, så målzonen ligger inde i skalaen
+function meter(id, v, min, max) {
+  const top = Math.max(max * 1.15, v), bar = $(id), zone = bar.previousElementSibling;
+  bar.className = state(v, min, max);
+  bar.style.width = v / top * 100 + "%";
+  zone.style.left = min / top * 100 + "%";
+  zone.style.width = Math.max(1, (max - min) / top * 100) + "%";
+}
 let shownDay = null;
 function renderDays() {
   const el = $("days"), t = today(), pos = el.scrollLeft;
@@ -478,7 +576,7 @@ function renderDays() {
     b.children[1].textContent = dt.getDate() + (dt.getDate() === 1 ? "/" + (dt.getMonth() + 1) : "");
     const bar = b.querySelector("i");
     bar.style.width = Math.min(100, p / goals.pMin * 100) + "%";
-    bar.style.background = k === selected ? "#F7F5F0" : p >= goals.pMin ? "#2B5875" : "#9C7A4A";
+    bar.className = state(p, goals.pMin, goals.pMax);
     b.setAttribute("aria-label", dt.toLocaleDateString("da-DK", { weekday:"long", day:"numeric", month:"long" }) + ", " + p + " g protein");
     if (k === selected) { b.className = "on"; b.setAttribute("aria-current", "date"); on = b; }
     b.onclick = () => goTo(key);
@@ -499,17 +597,19 @@ function render() {
   $("nextDay").disabled = selected >= today();
   const t = dayTotals(d);
 
-  $("dateLabel").textContent = new Date(selected + "T00:00:00")
-    .toLocaleDateString("da-DK", { weekday:"long", day:"numeric", month:"long" });
+  const sd = new Date(selected + "T00:00:00");
+  $("dateLabel").innerHTML = '<span class="wday"></span> <span class="date"></span>';
+  $("dateLabel").children[0].textContent = sd.toLocaleDateString("da-DK", { weekday:"long" });
+  $("dateLabel").children[1].textContent = sd.toLocaleDateString("da-DK", { day:"numeric", month:"long" });
   $("toToday").classList.toggle("hide", selected === today());
   $("pGoalLabel").textContent = "mål " + goals.pMin + "–" + goals.pMax + " g";
-  $("kGoalLabel").textContent = "interval " + goals.kMin + "–" + goals.kMax;
+  $("kGoalLabel").textContent = "mål " + goals.kMin + "–" + goals.kMax;
   $("setPMin").value = goals.pMin; $("setPMax").value = goals.pMax;
   $("setKMin").value = goals.kMin; $("setKMax").value = goals.kMax;
   $("pTotal").textContent = t.protein;
   $("kTotal").textContent = t.kcal;
-  $("pBar").style.width = Math.min(100, t.protein / goals.pMax * 100) + "%";
-  $("kBar").style.width = Math.min(100, t.kcal / goals.kMax * 100) + "%";
+  meter("pBar", t.protein, goals.pMin, goals.pMax);
+  meter("kBar", t.kcal, goals.kMin, goals.kMax);
 
   const el = $("entries"); el.innerHTML = "";
   d.entries.slice().reverse().forEach(e => el.append(mealNode(e, d)));
@@ -523,21 +623,22 @@ function render() {
       lbl: dt.toLocaleDateString("da-DK", { weekday:"short" }).replace(".","") });
   }
   const max = Math.max(goals.pMax, ...days.map(x => x.p));
+  const H = 72;
+  wk.style.setProperty("--lo", goals.pMin / max * H + "px");
+  wk.style.setProperty("--zone", Math.max(2, (goals.pMax - goals.pMin) / max * H) + "px");
   days.forEach(x => {
-    const col = document.createElement("div"); col.className = "col";
-    const slot = document.createElement("div"); slot.className = "slot";
-    const b = document.createElement("div");
-    b.className = "b" + (x.k === selected ? " on" : "");
-    b.style.height = Math.max(4, x.p / max * 70) + "px";
+    const col = document.createElement("button"); col.className = "col" + (x.k === selected ? " on" : "");
+    col.innerHTML = '<span class="val num"></span><span class="slot"><i></i></span><span class="lbl"></span>';
+    col.children[0].textContent = x.p || "";
+    const b = col.querySelector("i");
+    b.className = state(x.p, goals.pMin, goals.pMax);
+    b.style.height = x.p / max * H + "px";
+    col.children[2].textContent = x.lbl;
     col.onclick = () => goTo(x.k);
-    slot.append(b);
-    const lb = document.createElement("div");
-    lb.className = "muted"; lb.style.cssText = "font-size:11px;margin-top:4px";
-    lb.textContent = x.lbl;
-    col.append(slot, lb); wk.append(col);
+    wk.append(col);
   });
 
-  $("weightLabel").textContent = (selected === today() ? "Vægt i dag" : "Vægt denne dag") + (d.weight ? " — " + d.weight + " kg logget" : "");
+  $("weightLabel").textContent = (selected === today() ? "Vægt i dag" : "Vægt denne dag") + (d.weight ? ": " + d.weight.toLocaleString("da-DK") + " kg" : "");
 }
 
 function mealNode(e, d) {
@@ -545,53 +646,55 @@ function mealNode(e, d) {
   const wrap = document.createElement("div"); wrap.className = "meal";
   const head = document.createElement("div"); head.className = "meal-head";
 
-  const left = document.createElement("div"); left.style.flex = "1";
-  const title = document.createElement("button"); title.className = "meal-title";
   const hasIng = e.v === 2 && e.ingredienser && e.ingredienser.length;
   const guesses = hasIng ? e.ingredienser.filter(i => i.maengde_gaettet).length : 0;
-  title.textContent = (hasIng ? (expanded[e.id] ? "▾ " : "▸ ") : "") + (e.ret || e.text || "—");
+  const title = document.createElement("button"); title.className = "meal-title";
+  title.innerHTML = '<span class="nm"></span><span class="meal-sub"></span>';
+  title.children[0].textContent = e.ret || e.text || "Uden navn";
+  title.children[1].textContent = e.time + (guesses ? ", " + guesses + " gættet" : "") + (e.redigeret ? ", rettet" : "");
+  if (hasIng) { title.classList.add("has-ing"); title.setAttribute("aria-expanded", !!expanded[e.id]); }
   title.onclick = () => { if (hasIng) { expanded[e.id] = !expanded[e.id]; render(); } };
-  const sub = document.createElement("div"); sub.className = "meal-sub";
-  sub.textContent = e.time + (guesses ? " · " + guesses + " gættet" : "") + (e.redigeret ? " · rettet" : "");
-  left.append(title, sub);
 
   const nums = document.createElement("div"); nums.className = "meal-nums";
-  nums.textContent = t.protein + " g · " + t.kcal + " kcal";
-  const del = document.createElement("button"); del.className = "del"; del.textContent = "slet";
+  nums.innerHTML = '<span class="p num"></span><span class="k"></span>';
+  nums.children[0].textContent = t.protein + " g";
+  nums.children[1].textContent = t.kcal + " kcal";
+  const del = document.createElement("button"); del.className = "del"; del.textContent = "Slet";
+  del.setAttribute("aria-label", "Slet " + title.children[0].textContent);
   del.onclick = () => { d.entries = d.entries.filter(x => x.id !== e.id); data.days[selected] = d; save(); render(); };
 
-  head.append(left, nums, del);
+  head.append(title, nums, del);
   wrap.append(head);
 
   if (hasIng && expanded[e.id]) {
     e.ingredienser.forEach((i, idx) => {
       const r = document.createElement("div");
       r.className = "ing" + (i.maengde_gaettet ? " guess" : "");
-      const dot = document.createElement("span");
-      dot.className = "dot" + (i.maengde_gaettet ? "" : " off");
-      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = i.navn;
+      const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = i.navn;
+      const per = document.createElement("span"); per.className = "per";
+      per.textContent = i.protein_pr_100g.toLocaleString("da-DK") + " g / " + i.kcal_pr_100g + " kcal pr. 100 g";
+      nm.append(per);
       const inp = document.createElement("input");
       inp.type = "number"; inp.inputMode = "numeric"; inp.value = i.gram;
+      inp.setAttribute("aria-label", i.navn + ", gram");
       inp.onchange = () => {
         e.ingredienser[idx].gram = Math.max(0, Number(inp.value) || 0);
         e.ingredienser[idx].maengde_gaettet = false;
         e.redigeret = true; save(); render();
       };
-      const g = document.createElement("span"); g.className = "muted"; g.style.fontSize = "13px"; g.textContent = "g";
-      const per = document.createElement("span"); per.className = "per";
-      per.textContent = i.protein_pr_100g + " g/" + i.kcal_pr_100g + " kcal";
-      r.append(dot, nm, inp, g, per);
+      const g = document.createElement("span"); g.className = "unit"; g.textContent = "g";
+      r.append(nm, inp, g);
       wrap.append(r);
     });
     if (e.antagelser) {
       const ant = document.createElement("div");
-      ant.className = "muted"; ant.style.cssText = "font-size:12px;padding:8px 0 2px;line-height:1.4";
+      ant.className = "meal-note";
       ant.textContent = e.antagelser;
       wrap.append(ant);
     }
     const note = document.createElement("div");
-    note.className = "muted"; note.style.cssText = "font-size:11px;padding:6px 0 2px";
-    note.textContent = "Prik = mængde gættet af modellen. Ret gram for at genberegne.";
+    note.className = "meal-note";
+    note.textContent = (guesses ? "Stiplet felt: mængden er gættet. " : "") + "Ret gram for at regne om.";
     wrap.append(note);
   }
   return wrap;
@@ -643,10 +746,10 @@ document.addEventListener("visibilitychange", () => {
   if (selected === lastToday) selected = t;
   lastToday = t; render();
 });
-$("menuBtn").onclick = () => $("menu").classList.toggle("hide");
+$("menuBtn").onclick = () => $("menuBtn").setAttribute("aria-expanded", !$("menu").classList.toggle("hide"));
 $("exportJson").onclick = () => download("protein-log.json", exportPayload(), "application/json");
 $("copyJson").onclick = async () => {
-  try { await navigator.clipboard.writeText(exportPayload()); $("copyJson").textContent = "Kopieret ✓";
+  try { await navigator.clipboard.writeText(exportPayload()); $("copyJson").textContent = "Kopieret";
         setTimeout(() => $("copyJson").textContent = "Kopiér JSON", 1500); }
   catch (e) { download("protein-log.json", exportPayload(), "application/json"); }
 };
