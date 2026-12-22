@@ -30,7 +30,7 @@
     font-size: 16px; line-height: 1.35; -webkit-text-size-adjust: 100%;
   }
   body {
-    padding: env(safe-area-inset-top) var(--gut) calc(env(safe-area-inset-bottom) + 32px);
+    padding: env(safe-area-inset-top) var(--gut) calc(env(safe-area-inset-bottom) + 8px);
     max-width: 480px; margin: 0 auto;
   }
   .hide { display: none !important; }
@@ -61,11 +61,11 @@
   .panel { background: var(--panel); margin: 0 calc(var(--gut) * -1); padding: 16px var(--gut); }
 
   /* top: dagen er overskriften */
-  .top { display: flex; align-items: center; padding: 8px 0 6px; }
+  .top { display: flex; align-items: center; padding: 2px 0; }
   .top h1 { flex: 1; min-width: 0; line-height: 1.15; font-weight: 400; }
-  .wday { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  .wday { display: block; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
   .wday::first-letter { text-transform: uppercase; }
-  .date { display: block; font-size: 15px; color: var(--soft); white-space: nowrap; }
+  .date { display: block; font-size: 14px; color: var(--soft); white-space: nowrap; }
   .top button { height: 44px; min-width: 44px; display: grid; place-items: center; border-radius: 4px; flex: none; }
   .top button:active { background: var(--panel); }
   .top button:disabled { opacity: .3; }
@@ -78,11 +78,11 @@
   #days { display: flex; overflow-x: auto; position: relative; margin: 0 calc(var(--gut) * -1);
           scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
   #days::-webkit-scrollbar { display: none; }
-  #days button { flex: 0 0 calc(100% / 7.5); min-width: 0; padding: 7px 4px 8px; text-align: center; touch-action: auto; }
+  #days button { flex: 0 0 calc(100% / 7.5); min-width: 0; padding: 4px 4px 6px; text-align: center; touch-action: auto; }
   #days button:focus-visible { outline-offset: -3px; }
   #days .wd { font-size: 13px; line-height: 1.2; color: var(--soft); white-space: nowrap; }
-  #days .dn { font-size: 20px; line-height: 1.2; margin-bottom: 5px; }
-  #days .bar { height: 5px; background: var(--line); }
+  #days .dn { font-size: 18px; line-height: 1.15; margin-bottom: 3px; }
+  #days .bar { height: 4px; background: var(--line); }
   #days i { display: block; height: 100%; }
   #days .on { background: var(--ink); color: #FFF; }
   #days .on .wd { color: #FFF; }
@@ -96,25 +96,26 @@
   #days .on .ok { background: #3FBF77; }
   #days .on .over { background: #FF8A47; }
 
-  /* måleren: protein over, kcal under, samme skala */
-  .total { padding: 16px 0 18px; }
-  .total .line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; white-space: nowrap; }
-  .total .goal { font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; }
-  #pTotal { font-size: 60px; line-height: 1; letter-spacing: -.01em; }
+  /* måleren: protein til venstre og øverst, kcal til højre og nederst */
+  .total { padding: 10px 0; }
+  .total .line { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; white-space: nowrap; }
+  .total .kc { text-align: right; }
+  .total .goal { font-size: 13px; line-height: 17px; color: var(--soft); font-variant-numeric: tabular-nums; }
+  #pTotal { font-size: 40px; line-height: 1; letter-spacing: -.01em; }
   #kTotal { font-size: 30px; line-height: 1; }
-  .total .unit { font-size: 17px; font-weight: 600; margin-left: 4px; }
+  .total .unit { font-size: 15px; font-weight: 600; margin-left: 4px; }
   .meter { position: relative; background: var(--line); margin: 0 calc(var(--gut) * -1); overflow: hidden; }
   .meter > * { position: absolute; top: 0; bottom: 0; left: 0; }
   .meter > b { background: var(--zone-c); }
   .meter > b:has(+ .over) { z-index: 1; } /* over: vis stadig hvor målet lå */
-  .meter.p { height: 22px; margin-top: 6px; }
-  .meter.k { height: 12px; margin-top: 2px; margin-bottom: 8px; }
+  .meter.p { height: 14px; margin-top: 5px; }
+  .meter.k { height: 8px; margin-top: 2px; }
   .meter > i { transition: width .25s ease-out; }
   @media (prefers-reduced-motion: reduce) { .meter > i { transition: none; } }
 
   /* log mad */
-  #foodInput { flex: 1; height: 52px; font-size: 17px; }
-  #addBtn { height: 52px; min-width: 84px; }
+  #foodInput { flex: 1; height: 44px; }
+  #addBtn { height: 44px; min-width: 84px; }
   #fallback, #preview { margin-top: 12px; }
   #fbLabel, #pvTitle { font-size: 18px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
   #fbLabel { margin-bottom: 12px; }
@@ -124,21 +125,22 @@
   .err { font-size: 15px; font-weight: 600; margin-top: 10px; overflow-wrap: anywhere; color: #8F2F00; }
 
   /* måltider */
-  #entries { margin-top: 14px; }
+  #entries { margin-top: 10px; }
   .meal { border-top: 1px solid var(--line); }
   .meal:last-child { border-bottom: 1px solid var(--line); }
   .meal-head { display: flex; align-items: center; }
-  .meal-title { flex: 1; min-width: 0; min-height: 56px; padding: 8px 8px 8px 0; text-align: left; line-height: 1.25; }
-  .meal-title .nm { display: block; font-weight: 600; overflow-wrap: anywhere; }
+  .meal-title { flex: 1; min-width: 0; min-height: 44px; padding: 3px 8px 3px 0; text-align: left; line-height: 1.2; }
+  .meal-title .nm { display: block; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meal-title[aria-expanded=true] .nm { white-space: normal; overflow-wrap: anywhere; }
   .meal-title:not(.has-ing) { cursor: default; }
-  .has-ing .nm::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 3px 8px;
+  .has-ing .meal-sub::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 3px 8px;
     border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-  .has-ing[aria-expanded=true] .nm::after { transform: rotate(225deg); margin-bottom: -1px; }
-  .meal-sub { display: block; font-size: 14px; color: var(--soft); margin-top: 1px; font-variant-numeric: tabular-nums; }
-  .meal-nums { text-align: right; white-space: nowrap; line-height: 1.25; }
-  .meal-nums .p { display: block; font-size: 19px; line-height: 20px; }
-  .meal-nums .k { display: block; font-size: 14px; color: var(--soft); margin-top: 1px; font-variant-numeric: tabular-nums; }
-  .del { height: 48px; padding: 0 0 0 16px; font-size: 14px; color: var(--soft); }
+  .has-ing[aria-expanded=true] .meal-sub::after { transform: rotate(225deg); margin-bottom: -1px; }
+  .meal-sub { display: block; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .meal-nums { text-align: right; white-space: nowrap; line-height: 1.2; }
+  .meal-nums .p { display: block; font-size: 17px; line-height: 19px; }
+  .meal-nums .k { display: block; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .del { height: 44px; padding: 0 0 0 16px; font-size: 14px; color: var(--soft); }
   .ing { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
   .ing .nm { flex: 1; min-width: 0; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
   .ing .per { display: block; font-size: 13px; color: var(--soft); }
@@ -150,21 +152,23 @@
 
   /* uge */
   h2 { font-size: 16px; font-weight: 700; }
-  .week { margin-top: 28px; }
-  #week { display: flex; position: relative; margin: 6px calc(var(--gut) * -1) 0; }
-  #week::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(28px + var(--lo)); height: var(--zone);
+  .week { margin-top: 10px; }
+  .week h2 { font-size: 13px; line-height: 16px; }
+  #week { display: flex; position: relative; margin: 2px calc(var(--gut) * -1) 0; }
+  #week::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(20px + var(--lo)); height: var(--zone);
                   background: var(--zone-c); }
   #week .col { flex: 1; min-width: 0; position: relative; display: block; text-align: center; }
   #week .col:focus-visible { outline-offset: -3px; }
-  #week .val { display: block; font-size: 16px; line-height: 22px; height: 24px; }
-  #week .slot { display: flex; align-items: flex-end; height: 72px; padding: 0 5px; }
+  #week .val { display: block; font-size: 14px; line-height: 17px; height: 18px; }
+  #week .slot { display: flex; align-items: flex-end; height: 36px; padding: 0 5px; }
   #week .slot i { flex: 1; }
-  #week .lbl { display: block; height: 25px; margin: 3px 5px 0; line-height: 25px; font-size: 14px; }
+  #week .lbl { display: block; height: 18px; margin: 2px 5px 0; line-height: 18px; font-size: 13px; }
   #week .on .lbl { background: var(--ink); color: #FFF; }
 
-  .weight { display: flex; align-items: center; gap: 8px; margin-top: 28px; }
-  .weight h2 { flex: 1; }
+  .weight { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .weight h2 { flex: 1; font-size: 15px; }
   .weight input { width: 92px; }
+  .weight input, .weight button { height: 44px; }
 
   /* menu og opsætning */
   .menu-group + .menu-group { margin-top: 18px; }
@@ -177,9 +181,8 @@
   #setup .row { margin-top: 10px; }
 
   @media (max-width: 359px) {
-    #pTotal { font-size: 50px; }
-    .total .unit { font-size: 16px; margin-left: 2px; }
-    .total .goal { font-size: 14px; }
+    #pTotal { font-size: 36px; }
+    .total .unit { font-size: 14px; margin-left: 2px; }
     #foodInput { font-size: 16px; padding: 0 10px; }
     #addBtn { min-width: 76px; padding: 0 12px; }
     .weight h2 { font-size: 15px; }
@@ -243,15 +246,17 @@
 
   <div class="total">
     <div class="line">
-      <div><span class="num" id="pTotal">0</span><span class="unit">g protein</span></div>
-      <div class="goal" id="pGoalLabel"></div>
+      <div>
+        <div><span class="num" id="pTotal">0</span><span class="unit">g protein</span></div>
+        <div class="goal" id="pGoalLabel"></div>
+      </div>
+      <div class="kc">
+        <div><span class="num" id="kTotal">0</span><span class="unit">kcal</span></div>
+        <div class="goal" id="kGoalLabel"></div>
+      </div>
     </div>
     <div class="meter p"><b></b><i id="pBar"></i></div>
     <div class="meter k"><b></b><i id="kBar"></i></div>
-    <div class="line">
-      <div><span class="num" id="kTotal">0</span><span class="unit">kcal</span></div>
-      <div class="goal" id="kGoalLabel"></div>
-    </div>
   </div>
 
   <div class="row">
@@ -290,7 +295,7 @@
   </div>
 
   <div class="weight">
-    <h2 id="weightLabel">Vægt i dag</h2>
+    <h2 id="weightLabel">Vægt</h2>
     <input type="number" id="weightInput" placeholder="kg" inputmode="decimal" step="0.1" aria-label="Vægt i kg">
     <button class="btn-ghost" id="saveWeight">Log</button>
   </div>
@@ -623,7 +628,7 @@ function render() {
       lbl: dt.toLocaleDateString("da-DK", { weekday:"short" }).replace(".","") });
   }
   const max = Math.max(goals.pMax, ...days.map(x => x.p));
-  const H = 72;
+  const H = 36;
   wk.style.setProperty("--lo", goals.pMin / max * H + "px");
   wk.style.setProperty("--zone", Math.max(2, (goals.pMax - goals.pMin) / max * H) + "px");
   days.forEach(x => {
@@ -638,7 +643,7 @@ function render() {
     wk.append(col);
   });
 
-  $("weightLabel").textContent = (selected === today() ? "Vægt i dag" : "Vægt denne dag") + (d.weight ? ": " + d.weight.toLocaleString("da-DK") + " kg" : "");
+  $("weightLabel").textContent = "Vægt" + (d.weight ? ": " + d.weight.toLocaleString("da-DK") + " kg" : "");
 }
 
 function mealNode(e, d) {
