@@ -64,8 +64,21 @@
   .hide { display: none !important; }
   #week { display: flex; align-items: flex-end; gap: 6px; }
   #week .col { flex: 1; text-align: center; }
+  #week .col { cursor: pointer; }
+  #days { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 20px; position: relative;
+          scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  #days::-webkit-scrollbar { display: none; }
+  #days button { flex: 0 0 calc((100% - 36px) / 7); min-width: 0; background: #F7F5F0; border: none;
+                 border-radius: 10px; padding: 8px 0 9px; cursor: pointer; color: #201F1B; text-align: center; }
+  #days .wd { font-size: 11px; color: #4C5A63; }
+  #days .dn { font-size: 17px; margin: 2px 0 6px; }
+  #days .bar { height: 4px; margin: 0 9px; }
+  #days .on { background: #2B5875; color: #F7F5F0; }
+  #days .on .wd { color: #F7F5F0; }
+  #days .on .bar { background: #5C7F96; }
+  .btn-ghost:disabled { opacity: .35; }
   #week .slot { height: 70px; display: flex; align-items: flex-end; justify-content: center; }
-  #week .b { width: 60%; background: #C9C3B6; border-radius: 3px 3px 0 0; cursor: pointer; min-height: 4px; }
+  #week .b { width: 60%; background: #C9C3B6; border-radius: 3px 3px 0 0; min-height: 4px; }
   #week .b.on { background: #2B5875; }
 </style>
 </head>
@@ -93,12 +106,15 @@
     <h1>Protein</h1>
   </div>
 
-  <div class="row" style="margin-bottom:20px">
-    <button class="btn-ghost" id="prevDay">← forrige</button>
+  <div class="row" style="margin-bottom:12px">
+    <button class="btn-ghost" id="prevDay" aria-label="Forrige dag" style="min-width:52px">←</button>
+    <button class="btn-ghost" id="nextDay" aria-label="Næste dag" style="min-width:52px">→</button>
     <button class="btn-ghost hide" id="toToday">i dag</button>
     <span style="flex:1"></span>
     <button class="btn-ghost" id="menuBtn">···</button>
   </div>
+
+  <div id="days"></div>
 
   <div id="menu" class="card hide">
     <div class="row" style="flex-wrap:wrap;gap:8px">
@@ -179,7 +195,7 @@
   <div id="entries" style="margin-bottom:24px"></div>
 
   <div style="margin-bottom:24px">
-    <div class="muted" style="font-size:13px;margin-bottom:10px">Sidste 7 dage — protein</div>
+    <div class="muted" style="font-size:13px;margin-bottom:10px">Protein — 7 dage</div>
     <div id="week"></div>
   </div>
 
@@ -353,13 +369,14 @@ function addManual(dateKey, label, p, c) {
   save(); render();
 }
 
-async function submitFood() {
+// dateKey låses ved afsendelse, så måltidet lander på den rigtige dag, selv om du skifter dag imens
+async function submitFood(dateKey) {
   const text = $("foodInput").value.trim();
   if (!text) return;
 
   if (!apiKey) {
     showError("Ingen API-nøgle. Indtast tallene selv.");
-    openFallback(text); return;
+    openFallback(text, dateKey); return;
   }
 
   $("addBtn").disabled = true; $("addBtn").textContent = "…";
@@ -370,20 +387,20 @@ async function submitFood() {
       const r = await apiEstimate(text);
       $("addBtn").disabled = false; $("addBtn").textContent = "Tilføj";
       const t = totals({ v: 2, ingredienser: r.ingredienser });
-      if (t.kcal >= CONFIRM_KCAL) { showPreview(text, r, t); return; }
-      addStructured(selected, text, r);
+      if (t.kcal >= CONFIRM_KCAL) { showPreview(text, r, t, dateKey); return; }
+      addStructured(dateKey, text, r);
       $("foodInput").value = ""; hideFallback();
       return;
     } catch (e) { err = e; if (i < 2) await new Promise(x => setTimeout(x, 500 * (i+1))); }
   }
   $("addBtn").disabled = false; $("addBtn").textContent = "Tilføj";
   showError("Estimering fejlede (" + (err?.message || "fejl") + "). Indtast tallene selv.");
-  openFallback(text);
+  openFallback(text, dateKey);
 }
 
 let pending = null;
-function showPreview(text, r, t) {
-  pending = { text, r };
+function showPreview(text, r, t, dateKey) {
+  pending = { text, r, dateKey };
   $("pvTitle").textContent = r.ret;
   $("pvNums").textContent = t.protein + " g protein · " + t.kcal + " kcal";
   $("pvIng").textContent = r.ingredienser.map(i => i.navn + " " + Math.round(i.gram) + " g").join(" · ");
@@ -392,7 +409,9 @@ function showPreview(text, r, t) {
 }
 function hidePreview() { pending = null; $("preview").classList.add("hide"); }
 
-function openFallback(text) {
+let fbDate = null;
+function openFallback(text, dateKey) {
+  fbDate = dateKey;
   $("fbLabel").textContent = text.slice(0,60);
   $("fbP").value = ""; $("fbK").value = "";
   $("fallback").classList.remove("hide");
@@ -431,9 +450,53 @@ function exportCsv() {
     r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(",")).join("\n"), "text/csv");
 }
 
+/* ---------- dage ---------- */
+function shift(k, n) { const d = new Date(k + "T00:00:00"); d.setDate(d.getDate() + n); return iso(d); }
+function goTo(k) {
+  const t = today();
+  selected = k > t ? t : k;
+  render();
+}
+let shownDay = null;
+function renderDays() {
+  const el = $("days"), t = today(), pos = el.scrollLeft;
+  // fra første dag med indhold (mindst 14 dage) til i dag
+  let first = shift(t, -13);
+  for (const k in data.days) {
+    const x = data.days[k];
+    if (k < first && (x.entries.length || x.weight)) first = k;
+  }
+  if (selected < first) first = selected;
+  el.innerHTML = "";
+  let on = null;
+  for (let k = first; k <= t; k = shift(k, 1)) {
+    const dt = new Date(k + "T00:00:00"), key = k;
+    const p = data.days[k] ? dayTotals(data.days[k]).protein : 0;
+    const b = document.createElement("button");
+    b.innerHTML = '<div class="wd"></div><div class="dn num"></div><div class="bar"><i></i></div>';
+    b.children[0].textContent = k === t ? "i dag" : dt.toLocaleDateString("da-DK", { weekday:"short" }).replace(".","");
+    b.children[1].textContent = dt.getDate() + (dt.getDate() === 1 ? "/" + (dt.getMonth() + 1) : "");
+    const bar = b.querySelector("i");
+    bar.style.width = Math.min(100, p / goals.pMin * 100) + "%";
+    bar.style.background = k === selected ? "#F7F5F0" : p >= goals.pMin ? "#2B5875" : "#9C7A4A";
+    b.setAttribute("aria-label", dt.toLocaleDateString("da-DK", { weekday:"long", day:"numeric", month:"long" }) + ", " + p + " g protein");
+    if (k === selected) { b.className = "on"; b.setAttribute("aria-current", "date"); on = b; }
+    b.onclick = () => goTo(key);
+    el.append(b);
+  }
+  el.scrollLeft = pos;
+  if (on && shownDay !== selected) {
+    el.scrollTo({ left: on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2, behavior: shownDay ? "smooth" : "auto" });
+    shownDay = selected;
+  }
+}
+
 /* ---------- render ---------- */
 function render() {
-  const d = day(selected);
+  // opret ikke tomme dage i loggen, bare fordi man bladrer forbi dem
+  const d = data.days[selected] || { entries: [], weight: null };
+  renderDays();
+  $("nextDay").disabled = selected >= today();
   const t = dayTotals(d);
 
   $("dateLabel").textContent = new Date(selected + "T00:00:00")
@@ -453,9 +516,9 @@ function render() {
 
   const wk = $("week"); wk.innerHTML = "";
   const days = [];
+  let end = shift(selected, 3); if (end > today()) end = today();
   for (let i = 6; i >= 0; i--) {
-    const dt = new Date(selected + "T00:00:00"); dt.setDate(dt.getDate() - i);
-    const k = iso(dt);
+    const k = shift(end, -i), dt = new Date(k + "T00:00:00");
     days.push({ k, p: data.days[k] ? dayTotals(data.days[k]).protein : 0,
       lbl: dt.toLocaleDateString("da-DK", { weekday:"short" }).replace(".","") });
   }
@@ -466,7 +529,7 @@ function render() {
     const b = document.createElement("div");
     b.className = "b" + (x.k === selected ? " on" : "");
     b.style.height = Math.max(4, x.p / max * 70) + "px";
-    b.onclick = () => { selected = x.k; render(); };
+    col.onclick = () => goTo(x.k);
     slot.append(b);
     const lb = document.createElement("div");
     lb.className = "muted"; lb.style.cssText = "font-size:11px;margin-top:4px";
@@ -474,7 +537,7 @@ function render() {
     col.append(slot, lb); wk.append(col);
   });
 
-  $("weightLabel").textContent = "Vægt i dag" + (d.weight ? " — " + d.weight + " kg logget" : "");
+  $("weightLabel").textContent = (selected === today() ? "Vægt i dag" : "Vægt denne dag") + (d.weight ? " — " + d.weight + " kg logget" : "");
 }
 
 function mealNode(e, d) {
@@ -550,10 +613,36 @@ $("skipKey").onclick = () => {
   localStorage.setItem("protein-skipped", "1");
   $("setup").classList.add("hide"); $("app").classList.remove("hide"); render();
 };
-$("addBtn").onclick = submitFood;
-$("foodInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitFood(); } });
-$("prevDay").onclick = () => { const d = new Date(selected + "T00:00:00"); d.setDate(d.getDate()-1); selected = iso(d); render(); };
-$("toToday").onclick = () => { selected = today(); render(); };
+$("addBtn").onclick = () => submitFood(selected);
+$("foodInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitFood(selected); } });
+$("prevDay").onclick = () => goTo(shift(selected, -1));
+$("nextDay").onclick = () => goTo(shift(selected, 1));
+$("toToday").onclick = () => goTo(today());
+
+// swipe: højre = dagen før, venstre = dagen efter
+let touch = null;
+document.addEventListener("touchstart", e => {
+  const p = e.touches[0];
+  touch = e.touches.length === 1 && !$("app").classList.contains("hide")
+    && p.clientX > 24 && p.clientX < innerWidth - 24 // skærmkanten er telefonens egen tilbage-gestus
+    && !e.target.closest("#days, #menu, input") ? { x: p.clientX, y: p.clientY } : null;
+}, { passive: true });
+document.addEventListener("touchend", e => {
+  if (!touch) return;
+  const p = e.changedTouches[0], dx = p.clientX - touch.x, dy = p.clientY - touch.y;
+  touch = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) goTo(shift(selected, dx > 0 ? -1 : 1));
+}, { passive: true });
+document.addEventListener("touchcancel", () => { touch = null; }, { passive: true });
+
+// app åbnet igen efter midnat: følg med til den nye dag
+let lastToday = today();
+document.addEventListener("visibilitychange", () => {
+  const t = today();
+  if (document.hidden || t === lastToday) return;
+  if (selected === lastToday) selected = t;
+  lastToday = t; render();
+});
 $("menuBtn").onclick = () => $("menu").classList.toggle("hide");
 $("exportJson").onclick = () => download("protein-log.json", exportPayload(), "application/json");
 $("copyJson").onclick = async () => {
@@ -581,16 +670,18 @@ $("changeKey").onclick = () => {
   $("app").classList.add("hide"); $("setup").classList.remove("hide"); $("keyInput").value = "";
 };
 $("fbSave").onclick = () => {
-  addManual(selected, $("fbLabel").textContent, Number($("fbP").value)||0, Number($("fbK").value)||0);
+  selected = fbDate; // vis dagen, måltidet blev lagt på
+  addManual(fbDate, $("fbLabel").textContent, Number($("fbP").value)||0, Number($("fbK").value)||0);
   $("foodInput").value = ""; hideFallback();
 };
 $("pvOk").onclick = () => {
   if (!pending) return;
-  addStructured(selected, pending.text, pending.r);
+  selected = pending.dateKey;
+  addStructured(pending.dateKey, pending.text, pending.r);
   $("foodInput").value = ""; hidePreview();
 };
 $("pvNo").onclick = hidePreview; // input står stadig, så du kan rette og prøve igen
-$("fbRetry").onclick = () => { hideFallback(); submitFood(); };
+$("fbRetry").onclick = () => { hideFallback(); submitFood(fbDate); };
 $("fbCancel").onclick = hideFallback;
 $("saveWeight").onclick = () => {
   const w = parseFloat(String($("weightInput").value).replace(",","."));
